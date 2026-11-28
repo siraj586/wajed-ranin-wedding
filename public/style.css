@@ -16,6 +16,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -234,6 +236,27 @@ body {
   outline: none;
 }
 .field input:focus { border-bottom-width: 2px; }
+.field textarea {
+  width: 100%;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--white);
+  font: 500 1.15rem/1.5 "Cormorant Garamond", serif;
+  padding: 10px 12px;
+  resize: vertical;
+  outline: none;
+}
+.field textarea:focus { border-width: 2px; padding: 9px 11px; }
+
+/* صفحة الرسائل */
+.msg .bg::after { background: rgba(15, 12, 10, .62); }
+.msg .eyebrow { margin-bottom: 6px; }
+.msg-fields { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.msg-thanks { display: flex; flex-direction: column; align-items: center; }
+.msg-thanks .link { background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+[hidden] { display: none !important; }
 
 .choice {
   border: 0;

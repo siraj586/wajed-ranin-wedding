@@ -6,8 +6,7 @@ const WEDDING = {
   // إذا ما في، منشغّل الأغنية من يوتيوب كاحتياط.
   musicFiles: ["music/song.m4a", "music.mp3", "music.m4a"], // الأغنية بمجلد music
   youtubeId: "ykuVC2_p4Bg",
-  // رابط Formspree لتأكيد الحضور (حساب العريس)
-  rsvpEndpoint: "https://formspree.io/f/maeozdjv",
+  // روابط تأكيد الحضور صارت بـ config.js
 };
 
 const $ = (id) => document.getElementById(id);
@@ -138,8 +137,19 @@ form.addEventListener("submit", async (e) => {
   submit.textContent = "Sending…";
 
   try {
-    if (WEDDING.rsvpEndpoint) {
-      const res = await fetch(WEDDING.rsvpEndpoint, {
+    const cfg = window.WEDDING_CONFIG;
+    if (cfg.sheetUrl) {
+      // Google Sheet (الأساسي)
+      await window.sendToSheet({
+        type: "rsvp",
+        name,
+        attending: data.get("attending"),
+        website: data.get("website") || "",
+      });
+    } else {
+      // Formspree (احتياط لحد ما يجهز الـ Sheet)
+      data.delete("website");
+      const res = await fetch(cfg.formspreeUrl, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },

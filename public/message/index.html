@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A message for Wajed &amp; Ranin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="opened">
+
+  <section class="screen msg" style="--bg: url('../images/countdown.jpg'); --pos: 50% 35%">
+    <div class="bg"></div>
+
+    <form class="rsvp-form" id="msg-form" novalidate>
+      <p class="eyebrow reveal" style="--d:.1s">Wajed &amp; Ranin</p>
+      <p class="please reveal" style="--d:.3s">With love</p>
+      <p class="rsvp-note reveal" style="--d:.5s">Leave us a message, a wish,<br>or a memory from tonight</p>
+
+      <div class="reveal msg-fields" style="--d:.7s">
+        <label class="field">
+          <span>Your name</span>
+          <input type="text" name="name" autocomplete="name" maxlength="100" required>
+        </label>
+
+        <label class="field">
+          <span>Your message</span>
+          <textarea name="message" rows="5" maxlength="2000" required></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="form-error" id="form-error" hidden></p>
+        <button type="submit" class="submit">Send message</button>
+      </div>
+
+      <div class="msg-thanks" id="thanks" hidden>
+        <p class="thanks">Thank you ♡</p>
+        <p class="rsvp-note">Your message was sent to Wajed &amp; Ranin.<br>Enjoy the night!</p>
+        <button type="button" class="link" id="again">Write another message</button>
+      </div>
+    </form>
+
+    <p class="footer-names">W &amp; R · 10.07.2027</p>
+  </section>
+
+  <script src="../config.js"></script>
+  <script>
+    const form = document.getElementById("msg-form");
+    const err = document.getElementById("form-error");
+    const fields = form.querySelector(".msg-fields");
+    const thanks = document.getElementById("thanks");
+    const submit = form.querySelector(".submit");
+
+    const showError = (msg) => { err.textContent = msg; err.hidden = false; };
+    form.addEventListener("input", () => (err.hidden = true));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get("name") || "").trim();
+      const message = (data.get("message") || "").trim();
+      if (!name) return showError("Please write your name.");
+      if (!message) return showError("Please write a message.");
+
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      try {
+        await window.sendToSheet({ type: "message", name, message, website: data.get("website") || "" });
+        fields.hidden = true;
+        thanks.hidden = false;
+      } catch {
+        showError("Your message didn't go through. Please check your connection and try again.");
+      } finally {
+        submit.disabled = false;
+        submit.textContent = "Send message";
+      }
+    });
+
+    document.getElementById("again").addEventListener("click", () => {
+      form.message.value = "";
+      thanks.hidden = true;
+      fields.hidden = false;
+      form.message.focus();
+    });
+  </script>
+</body>
+</html>
