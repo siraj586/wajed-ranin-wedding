@@ -19,7 +19,7 @@
     <form class="rsvp-form" id="msg-form" novalidate>
       <p class="eyebrow reveal" style="--d:.1s">Wajed &amp; Ranin</p>
       <p class="please reveal" style="--d:.3s">With love</p>
-      <p class="rsvp-note reveal" style="--d:.5s">Leave us a message, a wish,<br>or a memory from tonight</p>
+      <p class="rsvp-note reveal" style="--d:.5s">Leave us a message and a photo<br>from tonight</p>
 
       <div class="reveal msg-fields" style="--d:.7s">
         <label class="field">
@@ -29,18 +29,32 @@
 
         <label class="field">
           <span>Your message</span>
-          <textarea name="message" rows="5" maxlength="2000" required></textarea>
+          <textarea name="message" rows="4" maxlength="2000"></textarea>
         </label>
+
+        <!-- الصورة (اختيارية): على التلفون بيفتح الكاميرا أو الألبوم -->
+        <div class="photo-field">
+          <input type="file" id="photo" accept="image/*" class="photo-input">
+          <label for="photo" class="photo-btn" id="photo-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+            <span>Add a photo</span>
+          </label>
+          <div class="photo-preview" id="photo-preview" hidden>
+            <img id="photo-img" alt="Your photo">
+            <button type="button" class="photo-remove" id="photo-remove" aria-label="Remove photo">×</button>
+          </div>
+        </div>
+
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <p class="form-error" id="form-error" hidden></p>
-        <button type="submit" class="submit">Send message</button>
+        <button type="submit" class="submit">Send</button>
       </div>
 
       <div class="msg-thanks" id="thanks" hidden>
         <p class="thanks">Thank you ♡</p>
         <p class="rsvp-note">Your message was sent to Wajed &amp; Ranin.<br>Enjoy the night!</p>
-        <button type="button" class="link" id="again">Write another message</button>
+        <button type="button" class="link" id="again">Send another one</button>
       </div>
     </form>
 
@@ -54,9 +68,64 @@
     const fields = form.querySelector(".msg-fields");
     const thanks = document.getElementById("thanks");
     const submit = form.querySelector(".submit");
+    const photoInput = document.getElementById("photo");
+    const photoBtn = document.getElementById("photo-btn");
+    const preview = document.getElementById("photo-preview");
+    const previewImg = document.getElementById("photo-img");
+
+    let photo = null; // { base64, type }
 
     const showError = (msg) => { err.textContent = msg; err.hidden = false; };
     form.addEventListener("input", () => (err.hidden = true));
+
+    // بيصغّر الصورة عالتلفون قبل ما تنبعت (أسرع وأخف)
+    async function shrink(file, maxSide = 1600, quality = 0.82) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.round(img.naturalWidth * scale);
+        const h = Math.round(img.naturalHeight * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        return { dataUrl, base64: dataUrl.split(",")[1], type: "image/jpeg" };
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      err.hidden = true;
+      photoBtn.querySelector("span").textContent = "Loading photo…";
+      try {
+        const small = await shrink(file);
+        photo = { base64: small.base64, type: small.type };
+        previewImg.src = small.dataUrl;
+        preview.hidden = false;
+        photoBtn.hidden = true;
+      } catch {
+        photo = null;
+        showError("We couldn't open this photo. Please try another one.");
+      } finally {
+        photoBtn.querySelector("span").textContent = "Add a photo";
+        photoInput.value = "";
+      }
+    });
+
+    function clearPhoto() {
+      photo = null;
+      previewImg.removeAttribute("src");
+      preview.hidden = true;
+      photoBtn.hidden = false;
+    }
+    document.getElementById("photo-remove").addEventListener("click", clearPhoto);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -64,24 +133,27 @@
       const name = (data.get("name") || "").trim();
       const message = (data.get("message") || "").trim();
       if (!name) return showError("Please write your name.");
-      if (!message) return showError("Please write a message.");
+      if (!message && !photo) return showError("Please write a message or add a photo.");
 
       submit.disabled = true;
-      submit.textContent = "Sending…";
+      submit.textContent = photo ? "Sending photo…" : "Sending…";
       try {
-        await window.sendToSheet({ type: "message", name, message, website: data.get("website") || "" });
+        const fieldsToSend = { type: "message", name, message, website: data.get("website") || "" };
+        if (photo) { fieldsToSend.photo = photo.base64; fieldsToSend.photoType = photo.type; }
+        await window.sendToSheet(fieldsToSend);
         fields.hidden = true;
         thanks.hidden = false;
       } catch {
-        showError("Your message didn't go through. Please check your connection and try again.");
+        showError("It didn't go through. Please check your connection and try again.");
       } finally {
         submit.disabled = false;
-        submit.textContent = "Send message";
+        submit.textContent = "Send";
       }
     });
 
     document.getElementById("again").addEventListener("click", () => {
       form.message.value = "";
+      clearPhoto();
       thanks.hidden = true;
       fields.hidden = false;
       form.message.focus();

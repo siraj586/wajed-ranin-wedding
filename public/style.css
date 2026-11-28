@@ -255,6 +255,39 @@ body {
 .msg .eyebrow { margin-bottom: 6px; }
 .msg-fields { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .msg-thanks { display: flex; flex-direction: column; align-items: center; }
+
+/* زر الصورة بصفحة الرسائل */
+.photo-field { width: 100%; display: flex; justify-content: center; }
+.photo-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.photo-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 10px 22px;
+  border: 1px dashed var(--line); border-radius: 999px;
+  font-family: "Montserrat", sans-serif; font-size: .72rem;
+  letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s;
+}
+.photo-btn:hover { background: rgba(255, 255, 255, .1); }
+.photo-btn svg { width: 18px; height: 18px; fill: var(--white); }
+.photo-input:focus-visible + .photo-btn { outline: 2px solid var(--white); outline-offset: 3px; }
+.photo-preview { position: relative; }
+.photo-preview img {
+  display: block;
+  max-width: 180px; max-height: 180px;
+  border: 3px solid var(--white);
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+}
+.photo-remove {
+  position: absolute; top: -14px; right: -14px;
+  width: 32px; height: 32px;
+  border-radius: 50%; border: 0;
+  background: var(--white); color: #1d1916;
+  font-size: 1.2rem; line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
 .msg-thanks .link { background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 [hidden] { display: none !important; }
 
