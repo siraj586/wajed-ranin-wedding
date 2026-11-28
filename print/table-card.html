@@ -67,7 +67,8 @@
     @media print {
       body { background: #fff; }
       .panel { display: none; }
-      .sheet { margin: 0; box-shadow: none; }
+      .sheet { margin: 0; box-shadow: none; break-after: page; }
+      .sheet:last-of-type { break-after: auto; }
     }
     @media screen and (max-width: 860px) {
       .sheet { transform: scale(.45); transform-origin: top left; margin-bottom: calc(297mm * -.55); }
@@ -113,13 +114,24 @@
       return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
     }
 
+    // عدد الكروت: table-card.html?count=20  (4 كروت بكل ورقة)
+    const count = Math.max(1, parseInt(new URLSearchParams(location.search).get("count"), 10) || 4);
+    const firstSheet = sheet;
+
     function render() {
       const svg = qrSvg(urlInput.value.trim() || " ");
-      sheet.innerHTML = "";
-      for (let i = 0; i < 4; i++) {
+      document.querySelectorAll(".sheet").forEach((s) => s !== firstSheet && s.remove());
+      firstSheet.innerHTML = "";
+      let current = firstSheet;
+      for (let i = 0; i < count; i++) {
+        if (i > 0 && i % 4 === 0) {
+          current = document.createElement("div");
+          current.className = "sheet";
+          document.body.insertBefore(current, tpl);
+        }
         const card = tpl.content.cloneNode(true);
         card.querySelector(".qr").innerHTML = svg;
-        sheet.appendChild(card);
+        current.appendChild(card);
       }
     }
 
