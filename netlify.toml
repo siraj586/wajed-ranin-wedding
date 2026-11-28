@@ -1,0 +1,10 @@
+# Netlify: ما في build، الموقع كله بمجلد public
+[build]
+  publish = "public"
+  command = ""
+
+# الأغنية لازم تنبعت بالنوع الصح لحتى تشتغل عالآيفون
+[[headers]]
+  for = "/music/*"
+  [headers.values]
+    Content-Type = "audio/mp4"
