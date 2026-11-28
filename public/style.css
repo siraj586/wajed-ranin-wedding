@@ -1,0 +1,396 @@
+:root {
+  --white: #fff;
+  --soft: rgba(255, 255, 255, .78);
+  --line: rgba(255, 255, 255, .85);
+  --shade: rgba(15, 12, 10, .55);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+body {
+  background: #14110f;
+  color: var(--white);
+  font-family: "Cormorant Garamond", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== الشاشات بخلفية صور ===== */
+.screen {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 72px 20px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  isolation: isolate;
+}
+.screen .bg {
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--bg) var(--pos, center) / cover no-repeat, #2a2420;
+}
+.screen .bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,12,10,.5) 0%, var(--shade) 45%, rgba(15,12,10,.72) 100%);
+}
+.screen { text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+.submit { text-shadow: none; }
+
+/* صورة الـ RSVP مزحومة، منغمّقها أكتر لحتى ينقرا النص */
+.rsvp .bg::after { background: rgba(15, 12, 10, .68); }
+
+/* ===== الواجهة ===== */
+.hero .bg { animation: slowzoom 14s var(--ease) both; }
+.hero-inner {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  min-height: calc(100svh - 144px);
+  justify-content: space-between;
+  padding-bottom: 28px;
+}
+.eyebrow {
+  font-family: "Montserrat", sans-serif;
+  font-size: .72rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.hero-date {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.love {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 400;
+  font-size: clamp(7rem, 34vw, 13rem);
+  line-height: .9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: .04em;
+  margin: 24px 0;
+}
+.love span {
+  display: block;
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(6px);
+  animation: letter 1.1s var(--ease) var(--d) forwards;
+}
+.couple {
+  font-family: "Montserrat", sans-serif;
+  font-size: .85rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeup 1s var(--ease) var(--d, 0s) forwards;
+}
+
+.scroll-hint {
+  position: absolute; bottom: 22px; left: 50%;
+  width: 26px; height: 42px; margin-left: -13px;
+  border: 1.5px solid var(--line); border-radius: 14px;
+}
+.scroll-hint span {
+  position: absolute; top: 8px; left: 50%;
+  width: 3px; height: 8px; margin-left: -1.5px;
+  background: var(--white); border-radius: 2px;
+  animation: wheel 1.8s ease-in-out infinite;
+}
+
+/* ===== البوكس بإطار أبيض ===== */
+.box {
+  position: relative;
+  width: min(100%, 340px);
+  padding: 36px 24px 32px;
+  text-align: center;
+  border: 3px solid var(--line);
+  background: rgba(15, 12, 10, .35);
+  backdrop-filter: blur(2px);
+}
+.box::before {
+  content: ""; position: absolute; inset: 6px;
+  border: 1px solid rgba(255,255,255,.45);
+  pointer-events: none;
+}
+.box-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  color: var(--soft);
+}
+.box-big {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 8px 0 14px;
+}
+.box-meta {
+  font-family: "Montserrat", sans-serif;
+  font-size: .8rem;
+  color: var(--soft);
+  line-height: 1.8;
+}
+.link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 4px;
+  font-family: "Montserrat", sans-serif;
+  font-size: .68rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: opacity .2s;
+}
+.link:hover { opacity: .7; }
+
+.stack { display: grid; gap: 28px; justify-items: center; width: 100%; }
+
+/* ===== العدّاد ===== */
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.timer div { display: flex; flex-direction: column; align-items: center; }
+.timer span {
+  font-family: "Bodoni Moda", serif;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.timer small {
+  font-family: "Montserrat", sans-serif;
+  font-size: .6rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-top: 4px;
+}
+.timer-done { font-family: "Pinyon Script", cursive; font-size: 2.2rem; }
+
+/* ===== RSVP ===== */
+.rsvp-form {
+  width: min(100%, 340px);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.please {
+  font-family: "Pinyon Script", cursive;
+  font-size: 4.2rem;
+  line-height: 1;
+}
+.rsvp-word {
+  font-family: "Montserrat", sans-serif;
+  font-size: .95rem;
+  letter-spacing: .9em;
+  margin: 4px 0 0 .9em;
+}
+.rsvp-note {
+  font-family: "Montserrat", sans-serif;
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  line-height: 1.9;
+  margin: 18px 0 26px;
+}
+.field { width: 100%; text-align: left; }
+.field span {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--white);
+  font: 500 1.25rem "Cormorant Garamond", serif;
+  padding: 6px 0 8px;
+  outline: none;
+}
+.field input:focus { border-bottom-width: 2px; }
+
+.choice {
+  border: 0;
+  display: flex; gap: 36px; justify-content: center;
+  margin: 26px 0 22px;
+}
+.choice label {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  cursor: pointer;
+  min-width: 44px;
+}
+.choice input { position: absolute; opacity: 0; }
+.dot {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--white);
+  border-radius: 50%;
+  display: grid; place-items: center;
+}
+.dot::after {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--white);
+  transform: scale(0);
+  transition: transform .2s var(--ease);
+}
+.choice input:checked + .dot::after { transform: scale(1); }
+.choice input:focus-visible + .dot { outline: 2px solid var(--white); outline-offset: 3px; }
+
+.submit {
+  background: var(--white);
+  color: #1d1916;
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 28px;
+  min-height: 44px;
+  font-family: "Montserrat", sans-serif;
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s var(--ease), opacity .2s;
+}
+.submit:hover { transform: translateY(-2px); }
+.submit:focus-visible, .link:focus-visible, .music:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+
+.form-error, .thanks {
+  font-family: "Montserrat", sans-serif;
+  font-size: .78rem;
+  margin-bottom: 14px;
+}
+.thanks { font-family: "Pinyon Script", cursive; font-size: 1.9rem; margin: 0; }
+
+.footer-names {
+  position: absolute; bottom: 20px; left: 0; right: 0;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: .62rem;
+  letter-spacing: .3em;
+  color: var(--soft);
+}
+
+/* ===== شاشة البداية ===== */
+.intro {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: #1a1613;
+  transition: opacity 1s var(--ease), visibility 1s;
+}
+.intro::before {
+  content: ""; position: absolute; inset: -20px;
+  background: url("images/hero.jpg") 50% 40% / cover no-repeat;
+  filter: blur(14px) brightness(.45);
+}
+.intro-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.intro .eyebrow, .intro .couple { animation: fadeup 1s var(--ease) .2s both; }
+.intro-mono {
+  font-family: "Bodoni Moda", serif;
+  font-size: 5rem;
+  line-height: 1;
+  margin: 6px 0;
+  animation: fadeup 1.2s var(--ease) .4s both;
+}
+.intro-mono span { font-family: "Pinyon Script", cursive; font-size: .7em; }
+.open-btn {
+  margin-top: 26px;
+  min-height: 48px;
+  padding: 14px 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font-family: "Montserrat", sans-serif;
+  font-size: .72rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: fadeup 1s var(--ease) .8s both, pulse 2.4s ease-in-out 2s infinite;
+  transition: background .25s, color .25s;
+}
+.open-btn:hover { background: var(--white); color: #1d1916; }
+.open-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+body.opened .intro { opacity: 0; visibility: hidden; }
+body:not(.opened) { overflow: hidden; }
+
+/* أنيميشن الواجهة ما بتبلّش إلا بعد ما تنفتح الدعوة */
+body:not(.opened) .hero .bg,
+body:not(.opened) .hero .reveal,
+body:not(.opened) .love span { animation-play-state: paused; }
+
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+
+/* مشغّل يوتيوب مخفي برّا الشاشة */
+.yt-hidden { position: fixed; left: -9999px; top: 0; width: 200px; height: 200px; overflow: hidden; }
+
+/* ===== زر الموسيقى ===== */
+.music {
+  position: fixed; top: 16px; left: 16px; z-index: 10;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255,255,255,.22);
+  backdrop-filter: blur(8px);
+  display: grid; place-items: center;
+  cursor: pointer;
+}
+.music svg { width: 18px; height: 18px; fill: var(--white); }
+.music .i-pause { display: none; }
+.music[aria-pressed="true"] .i-play { display: none; }
+.music[aria-pressed="true"] .i-pause { display: block; }
+
+/* ===== أنيميشن الظهور مع السكرول ===== */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(40px) scale(.97);
+  transition: opacity 1s var(--ease) var(--delay, 0s), transform 1s var(--ease) var(--delay, 0s);
+}
+[data-animate].in { opacity: 1; transform: none; }
+
+@keyframes slowzoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+@keyframes fadeup { to { opacity: 1; transform: none; } }
+@keyframes letter { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero .bg, .love span, .reveal, .scroll-hint span, .intro *, .open-btn { animation: none; opacity: 1; transform: none; filter: none; }
+  .intro { transition: none; }
+  [data-animate] { opacity: 1; transform: none; transition: none; }
+}
+
+@media (min-width: 768px) {
+  .box { width: 380px; }
+  .stack { grid-template-columns: repeat(2, 380px); justify-content: center; }
+  .love { font-size: 12rem; }
+}

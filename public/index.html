@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wajed &amp; Ranin — Wedding</title>
+  <meta name="description" content="We are getting married · 10 July 2027 · Norrköping">
+
+  <!-- صورة المعاينة لما ينبعت الرابط عالواتساب (بعد النشر لازم تصير رابط كامل) -->
+  <meta property="og:title" content="Wajed &amp; Ranin">
+  <meta property="og:description" content="We are getting married · 10 July 2027 · Norrköping">
+  <meta property="og:image" content="images/hero.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>">
+  <link rel="preload" as="image" href="images/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- زر الموسيقى (الأغنية من يوتيوب، مشغّل مخفي) -->
+  <button class="music" id="music-btn" aria-label="Play music" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <audio id="music" loop preload="auto" playsinline></audio>
+  <div class="yt-hidden" aria-hidden="true"><div id="yt-player"></div></div>
+
+  <!-- شاشة البداية: الكبسة عليها بتشغّل الموسيقى (المتصفحات بتمنع الصوت قبل أول كبسة) -->
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <p class="eyebrow">You are invited</p>
+      <p class="intro-mono">W <span>&amp;</span> R</p>
+      <p class="couple">Wajed &amp; Ranin</p>
+      <button class="open-btn" id="open-btn">Open invitation</button>
+    </div>
+  </div>
+
+  <!-- ١. الواجهة -->
+  <section class="screen hero" style="--bg: url('images/hero.jpg'); --pos: 50% 40%">
+    <div class="bg"></div>
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow reveal" style="--d:.2s">We are getting married on</p>
+        <p class="hero-date reveal" style="--d:.45s">July 10</p>
+      </div>
+
+      <h1 class="love" aria-label="Love">
+        <span style="--d:.9s">L</span><span style="--d:1.1s">O</span>
+        <span style="--d:1.3s">V</span><span style="--d:1.5s">E</span>
+      </h1>
+
+      <p class="couple reveal" style="--d:1.9s">Wajed &amp; Ranin</p>
+    </div>
+    <a class="scroll-hint reveal" style="--d:2.4s" href="#countdown" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ٢. العدّاد -->
+  <section class="screen" id="countdown" style="--bg: url('images/countdown.jpg'); --pos: 50% 35%">
+    <div class="bg"></div>
+    <div class="box" data-animate>
+      <p class="box-title">Counting down to</p>
+      <p class="box-big">Our Big Day</p>
+      <div class="timer" id="timer" aria-live="polite">
+        <div><span id="t-days">00</span><small>Days</small></div>
+        <div><span id="t-hours">00</span><small>Hours</small></div>
+        <div><span id="t-min">00</span><small>Minutes</small></div>
+        <div><span id="t-sec">00</span><small>Seconds</small></div>
+      </div>
+      <p class="timer-done" id="timer-done" hidden>Today is the day ♡</p>
+    </div>
+  </section>
+
+  <!-- ٣. المكان والوقت -->
+  <section class="screen events" style="--bg: url('images/event.jpg'); --pos: 50% 30%">
+    <div class="bg"></div>
+    <article class="box" data-animate>
+      <p class="box-title">Wedding Celebration</p>
+      <h2 class="box-big">Mamregatan 40</h2>
+      <p class="box-meta">Norrköping, Sweden</p>
+      <p class="box-meta">Saturday, 10 July, 2027</p>
+      <p class="box-meta">19:00</p>
+      <a class="link" href="https://maps.app.goo.gl/iECt3i3KWAKRc5y97" target="_blank" rel="noopener">See location</a>
+    </article>
+  </section>
+
+  <!-- ٤. تأكيد الحضور -->
+  <section class="screen rsvp" style="--bg: url('images/rsvp.jpg'); --pos: 50% 30%">
+    <div class="bg"></div>
+    <form class="rsvp-form" id="rsvp-form" data-animate novalidate>
+      <p class="please">Please</p>
+      <p class="rsvp-word">RSVP</p>
+      <p class="rsvp-note">Kindly confirm your attendance<br>before the 1st of May</p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+
+      <fieldset class="choice">
+        <legend class="sr-only">Will you attend?</legend>
+        <label><input type="radio" name="attending" value="yes" required><span class="dot"></span>Accept</label>
+        <label><input type="radio" name="attending" value="no"><span class="dot"></span>Decline</label>
+      </fieldset>
+
+      <p class="form-error" id="form-error" hidden></p>
+      <button type="submit" class="submit">Send reply</button>
+      <p class="thanks" id="thanks" hidden>Thank you! We received your reply ♡</p>
+    </form>
+
+    <p class="footer-names">W &amp; R · 10.07.2027</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
