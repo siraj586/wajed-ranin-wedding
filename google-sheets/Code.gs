@@ -8,13 +8,16 @@
 // الإيميل اللي بتوصله الإشعارات. إذا فاضي، بيروح لصاحب الحساب.
 const NOTIFY_EMAIL = "";
 
+// رقم الجدول (من رابطه: docs.google.com/spreadsheets/d/<هون>/edit)
+const SHEET_ID = "1fUyStPKwYHV3TX_PSBcnjuk2HhqxX69gJYyoeil_kJY";
+
 function doPost(e) {
   const p = (e && e.parameter) || {};
 
   // فخ للـ bots: خانة مخفية، البشر ما بيعبّوها
   if (p.website) return json_({ ok: true });
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   const now = new Date();
   const name = clean_(p.name, 100);
 

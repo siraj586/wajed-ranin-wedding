@@ -2,7 +2,7 @@
 window.WEDDING_CONFIG = {
   // رابط Google Apps Script (بيخلص بـ /exec). شوف SETUP.md
   // لما يكون فاضي: الـ RSVP بيرجع لـ Formspree، وصفحة الرسائل ما بتبعت.
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbw_Mdiqis2otsOyVZFYvuyh9Kzv6r_YKveYDNd8bMrsmmiF0imvhn1D8KzRBCqT2QDMIg/exec",
 
   // احتياط للـ RSVP لحد ما يجهز Google Sheet
   formspreeUrl: "https://formspree.io/f/maeozdjv",
