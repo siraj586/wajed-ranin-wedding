@@ -64,6 +64,10 @@
     .date { font-size: 2.3mm; letter-spacing: .3em; color: var(--muted); margin-top: auto; }
 
     @page { size: A4; margin: 0; }
+
+    /* وضع الكرت الواحد (A6): بدون ورقة A4 وبدون خطوط قص */
+    body.single .sheet { width: 105mm; height: 148mm; display: block; }
+    body.single .card { width: 105mm; height: 148mm; padding: 5mm; border: 0; background: #fff; }
     @media print {
       body { background: #fff; }
       .panel { display: none; }
@@ -115,8 +119,17 @@
     }
 
     // عدد الكروت: table-card.html?count=20  (4 كروت بكل ورقة)
-    const count = Math.max(1, parseInt(new URLSearchParams(location.search).get("count"), 10) || 4);
+    // كرت واحد بقياس A6 للمطبعة: table-card.html?single=1
+    const params = new URLSearchParams(location.search);
+    const single = params.has("single");
+    const count = single ? 1 : Math.max(1, parseInt(params.get("count"), 10) || 4);
     const firstSheet = sheet;
+    if (single) {
+      document.body.classList.add("single");
+      const s = document.createElement("style");
+      s.textContent = "@page { size: 105mm 148mm; margin: 0; }";
+      document.head.appendChild(s);
+    }
 
     function render() {
       const svg = qrSvg(urlInput.value.trim() || " ");
