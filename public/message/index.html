@@ -151,6 +151,16 @@
       }
     });
 
+    // إذا الضيف رجع لتاب قديم (فتحه من قبل)، منحمّل آخر نسخة من الصفحة،
+    // بس إذا ما بلّش يكتب أو يختار صورة
+    const isEmpty = () => !form.name.value.trim() && !form.message.value.trim() && !photo;
+    window.addEventListener("pageshow", (e) => { if (e.persisted && isEmpty()) location.reload(); });
+    let hiddenAt = 0;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && isEmpty()) location.reload();
+    });
+
     document.getElementById("again").addEventListener("click", () => {
       form.message.value = "";
       clearPhoto();
