@@ -4,7 +4,7 @@ const WEDDING = {
   date: "2027-07-10T19:00:00+02:00",
   // الموسيقى: إذا في ملف music.mp3 جنب index.html بينشغل هوّي (الأضمن).
   // إذا ما في، منشغّل الأغنية من يوتيوب كاحتياط.
-  musicFiles: ["music.mp3", "music.m4a"], // .m4a هي صيغة الأغاني اللي بتنشرى من iTunes
+  musicFiles: ["music/song.m4a", "music.mp3", "music.m4a"], // الأغنية بمجلد music
   youtubeId: "ykuVC2_p4Bg",
   // رابط Formspree لتأكيد الحضور (حساب العريس)
   rsvpEndpoint: "https://formspree.io/f/maeozdjv",
